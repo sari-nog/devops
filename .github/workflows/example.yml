@@ -39,3 +39,11 @@ jobs:
           file: ./app/api/Dockerfile
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/my-node-api:latest
+
+      - name: Build and push WEB Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./app/web
+          file: ./app/web/Dockerfile
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/my-node-web:latest
