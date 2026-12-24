@@ -32,11 +32,10 @@ jobs:
             type=sha,format=short
 
       # שלב רביעי: בנייה ודחיפה של ה-Image
-      - name: Build and push Docker image
+      - name: Build and push API Docker image
         uses: docker/build-push-action@v5
         with:
-          context: ./app
+          context: ./app/api
           file: ./app/api/Dockerfile
           push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/my-node-api:latest
